@@ -1,0 +1,2 @@
+# Use the poetry_reader role, never the owner or writer role.
+DATABASE_READ_URL="postgresql://poetry_reader:YOUR_PASSWORD@YOUR_HOST/poetry?sslmode=require"

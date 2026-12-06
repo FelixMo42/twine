@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poetry Quest</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Poetry Quest</p>
+      <h1>A place for words.</h1>
+      <p id="status" role="status">Loading poems…</p>
+      <section id="poems" aria-label="Poems"></section>
+      <button id="reload" type="button">Refresh poems</button>
+    </main>
+    <template id="poem-template">
+      <article><h2></h2><p class="author"></p><p class="body"></p></article>
+    </template>
+  </body>
+</html>
