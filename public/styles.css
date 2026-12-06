@@ -1,11 +1,31 @@
-:root { color-scheme: light; font-family: Georgia, serif; color: #29382f; background: #faf7f0; }
-body { margin: 0; }
-main { max-width: 46rem; margin: 10vh auto; padding: 1.5rem; }
-.eyebrow { font: 0.8rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.2em; }
-h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: normal; }
-article { border-top: 1px solid #d5d9ce; margin-top: 2rem; padding-top: 1rem; }
-h2 { font-weight: normal; }
-.author, #status { font-family: system-ui, sans-serif; color: #526258; }
-.body { white-space: pre-wrap; line-height: 1.8; overflow-wrap: anywhere; }
-button { margin-top: 2rem; border: 1px solid #29382f; border-radius: 0.3rem; background: transparent; color: inherit; padding: 0.7rem 1rem; cursor: pointer; }
-button:disabled { opacity: 0.5; cursor: wait; }
+@font-face {
+    font-family: "UnifrakturCook";
+    src: url("/fonts/UnifrakturCook-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    font-family: Georgia, serif;
+    color: #29382f;
+    background: #faf7f0;
+}
+
+body {
+    margin: 0;
+}
+
+main {
+    max-width: 46rem;
+    margin: 2rem auto;
+}
+
+h1 {
+    margin-top: 0;
+    text-align: center;
+    font-family: "UnifrakturCook", Georgia, serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 700;
+}
