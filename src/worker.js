@@ -1,4 +1,5 @@
 import { listPoems } from './db.js';
+import { createSubmission, handleAdmin } from './submissions.js';
 
 function json(data, status = 200, headers = {}) {
   return Response.json(data, {
@@ -7,7 +8,17 @@ function json(data, status = 200, headers = {}) {
   });
 }
 
-export function createWorker(readPoems = listPoems) {
+async function readOnly(request, handler) {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return json({ error: 'This API is read-only.' }, 405, { Allow: 'GET, HEAD' });
+  }
+  const response = await handler();
+  return request.method === 'HEAD'
+    ? new Response(null, { status: response.status, headers: response.headers })
+    : response;
+}
+
+export function createWorker(readPoems = listPoems, submit = createSubmission, admin = handleAdmin) {
   return {
     async fetch(request, env) {
       const { pathname } = new URL(request.url);
@@ -15,28 +26,41 @@ export function createWorker(readPoems = listPoems) {
         return env.ASSETS.fetch(request);
       }
 
-      if (!['GET', 'HEAD'].includes(request.method)) {
-        return json({ error: 'This API is read-only.' }, 405, { Allow: 'GET, HEAD' });
-      }
-
-      let response;
-      if (pathname === '/api/health') {
-        response = json({ status: 'ok' });
-      } else if (pathname === '/api/poems') {
-        try {
-          response = json({ poems: await readPoems(env) });
-        } catch {
-          // Do not return database errors or credentials to the browser or logs.
-          console.error('Poem query failed');
-          response = json({ error: 'Data is temporarily unavailable.' }, 503);
+      if (pathname === '/api/submissions') {
+        if (request.method !== 'POST') {
+          return json({ error: 'Method not allowed' }, 405, { Allow: 'POST' });
         }
-      } else {
-        response = json({ error: 'Not found' }, 404);
+        try {
+          return await submit(request, env);
+        } catch {
+          // Do not return storage errors to the browser or logs.
+          console.error('Submission failed');
+          return json({ error: 'We could not save your submission. Please try again.' }, 503);
+        }
       }
 
-      return request.method === 'HEAD'
-        ? new Response(null, { status: response.status, headers: response.headers })
-        : response;
+      if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) {
+        try {
+          return await admin(request, env, pathname);
+        } catch {
+          console.error('Admin request failed');
+          return json({ error: 'Data is temporarily unavailable.' }, 503);
+        }
+      }
+
+      return readOnly(request, async () => {
+        if (pathname === '/api/health') return json({ status: 'ok' });
+        if (pathname === '/api/poems') {
+          try {
+            return json({ poems: await readPoems(env) });
+          } catch {
+            // Do not return database errors or credentials to the browser or logs.
+            console.error('Poem query failed');
+            return json({ error: 'Data is temporarily unavailable.' }, 503);
+          }
+        }
+        return json({ error: 'Not found' }, 404);
+      });
     },
   };
 }

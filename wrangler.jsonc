@@ -8,5 +8,21 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api", "/api/*"]
-  }
+  },
+  // Competition entries. Apply schema changes with: npm run db:migrate
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "poetry-quest",
+      "database_id": "09e1a6b2-87e5-4a14-8122-346c312cfbf5",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Uploaded artwork files. Private: only reachable through /api/admin/files/*.
+  "r2_buckets": [
+    {
+      "binding": "SUBMISSIONS",
+      "bucket_name": "poetry-quest-submissions"
+    }
+  ]
 }
