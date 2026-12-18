@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "wrangler dev --var DATA_SOURCE:demo",
     "dev:db": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply poetry-quest --local",
+    "db:migrate": "wrangler d1 migrations apply poetry-quest --remote",
     "test": "node --test",
     "check": "npm test && wrangler deploy --dry-run --outdir dist/worker",
     "build:lambda": "esbuild lambdas/upsert-poem.js --bundle --platform=node --target=node22 --format=esm --outfile=dist/lambda/index.mjs",
