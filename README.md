@@ -56,7 +56,7 @@ npm run check
 npm run deploy
 ```
 
-Provide the reader connection string at the secret prompt. Adjust `name` in `wrangler.jsonc` for your Cloudflare account. Static assets and the API deploy together. `/api` and `/api/*` always invoke the Worker; asset requests use Cloudflare static hosting. A missing secret or failed query returns HTTP 503 instead of silently serving demo data. This repository does not provision cloud resources automatically.
+Provide the reader connection string at the secret prompt. Adjust `name` in `wrangler.jsonc` for your Cloudflare account. Static assets and the API deploy together. `/api` and `/api/*` always invoke the Worker; asset requests use Cloudflare static hosting. A missing secret or failed query returns HTTP 503 instead of silently serving demo data. The Worker's account settings, D1 databases and R2 buckets are managed with OpenTofu in [`infra/`](infra/README.md).
 
 ## Competition submissions
 

@@ -9,3 +9,7 @@ dist/
 !.env.example
 *.log
 .DS_Store
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
