@@ -24,5 +24,21 @@
       "binding": "SUBMISSIONS",
       "bucket_name": "poetry-quest-submissions"
     }
-  ]
+  ],
+  // Pull request previews (npx wrangler preview) use separate, empty resources
+  // so test entries never mix with real ones.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_id": "73a970fd-054f-4193-8b13-a3fdedfafd39"
+      }
+    ],
+    "r2_buckets": [
+      {
+        "binding": "SUBMISSIONS",
+        "bucket_name": "poetry-quest-submissions-preview"
+      }
+    ]
+  }
 }
